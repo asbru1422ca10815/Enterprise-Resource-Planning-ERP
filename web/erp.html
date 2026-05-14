@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simple ERP System</title>
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#f4f4f4;
+      margin:0;
+      padding:0;
+    }
+
+    header{
+      background:#2c3e50;
+      color:white;
+      padding:15px;
+      text-align:center;
+    }
+
+    .container{
+      width:90%;
+      margin:20px auto;
+    }
+
+    .card{
+      background:white;
+      padding:20px;
+      margin-bottom:20px;
+      border-radius:10px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    h2{
+      color:#2c3e50;
+    }
+
+    input, button{
+      padding:10px;
+      margin:5px;
+    }
+
+    button{
+      background:#3498db;
+      color:white;
+      border:none;
+      cursor:pointer;
+      border-radius:5px;
+    }
+
+    button:hover{
+      background:#2980b9;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:10px;
+    }
+
+    table, th, td{
+      border:1px solid #ccc;
+    }
+
+    th{
+      background:#34495e;
+      color:white;
+      padding:10px;
+    }
+
+    td{
+      padding:10px;
+      text-align:center;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Simple ERP System</h1>
+</header>
+
+<div class="container">
+
+  <!-- Employee Section -->
+  <div class="card">
+    <h2>Employee Management</h2>
+
+    <input type="text" id="empName" placeholder="Employee Name">
+    <input type="text" id="empDept" placeholder="Department">
+    <button onclick="addEmployee()">Add Employee</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Department</th>
+        </tr>
+      </thead>
+      <tbody id="employeeTable"></tbody>
+    </table>
+  </div>
+
+  <!-- Inventory Section -->
+  <div class="card">
+    <h2>Inventory Management</h2>
+
+    <input type="text" id="productName" placeholder="Product Name">
+    <input type="number" id="productQty" placeholder="Quantity">
+    <button onclick="addProduct()">Add Product</button>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Quantity</th>
+        </tr>
+      </thead>
+      <tbody id="inventoryTable"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+
+  // Add Employee
+  function addEmployee() {
+
+    let name = document.getElementById("empName").value;
+    let dept = document.getElementById("empDept").value;
+
+    if(name === "" || dept === ""){
+      alert("Please fill all employee details");
+      return;
+    }
+
+    let table = document.getElementById("employeeTable");
+
+    let row = table.insertRow();
+
+    row.insertCell(0).innerHTML = name;
+    row.insertCell(1).innerHTML = dept;
+
+    document.getElementById("empName").value = "";
+    document.getElementById("empDept").value = "";
+  }
+
+  // Add Product
+  function addProduct() {
+
+    let product = document.getElementById("productName").value;
+    let qty = document.getElementById("productQty").value;
+
+    if(product === "" || qty === ""){
+      alert("Please fill all inventory details");
+      return;
+    }
+
+    let table = document.getElementById("inventoryTable");
+
+    let row = table.insertRow();
+
+    row.insertCell(0).innerHTML = product;
+    row.insertCell(1).innerHTML = qty;
+
+    document.getElementById("productName").value = "";
+    document.getElementById("productQty").value = "";
+  }
+
+</script>
+
+</body>
+</html>
